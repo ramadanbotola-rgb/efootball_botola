@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التسجيل - Admin</title>
+<style>
+body{ font-family:Arial,sans-serif; background:#203a43; color:white; text-align:center; }
+.container{ margin-top:40px; }
+table{ width:90%; margin:20px auto; border-collapse:collapse; background:rgba(255,255,255,0.05); padding:20px; border-radius:15px; }
+th, td{ border:1px solid rgba(255,255,255,0.2); padding:10px; }
+th{ background:#00ffcc; color:black; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📋 اللاعبين المسجلين (خاص بالـ Admin)</h1>
+<!-- هنا غادي يجي الجدول مع كل اللاعبين من Google Sheet -->
+<table id="playersTable">
+<tr><th>الاسم</th><th>الفريق</th><th>رقم WhatsApp</th></tr>
+</table>
+</div>
+
+<!-- JS صغير لجلب البيانات من Google Sheet -->
+<script>
+// رابط Google Sheet JSON (خاصك تولي Google Sheet عام أو تستخدم API)
+const sheetJSON = "رابط_JSON_من_Google_Sheet"; // placeholder
+
+// مثال fetch من Sheet (باش تبان لك)
+fetch(sheetJSON)
+  .then(res => res.json())
+  .then(data => {
+    const table = document.getElementById("playersTable");
+    data.forEach(player => {
+      let row = table.insertRow();
+      row.insertCell(0).innerText = player.الاسم;
+      row.insertCell(1).innerText = player.الفريق;
+      row.insertCell(2).innerText = player.WhatsApp;
+    });
+  });
+</script>
+</body>
+</html>
